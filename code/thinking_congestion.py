@@ -360,8 +360,8 @@ def first_zero(B, tol=1e-9):
     return int(z[0]) + 1 if z.size else None
 
 def typed_cutoff(ty, h):
-    """L_k / h with L_k = theta1 gamma / c, the supremum of (A(b)-A(0))/(s(b)-t) for family (1).
-    In both regimes no type-k request reasons once n >= L_k / h (Propositions 3 and 5)."""
+    """Derivative bound theta1 * gamma / (c * h) for the calibrated family.
+    This exceeds L_k / h for positive integer budgets (Propositions 3 and 5)."""
     return ty.theta1 * ty.gamma / (ty.c * h)
 
 def _service_moments(s, eta, lam):

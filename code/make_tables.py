@@ -77,7 +77,7 @@ L += [" & ".join(["first zero"] + [cut_s(v) for v in cutd.first_zero_committed])
 L += ["\\midrule", "\\multicolumn{7}{l}{\\emph{Panel B. Progress-aware optimum (reasoning stops at the tokens shown)}}\\\\"]
 L += [" & ".join([f"{int(r.n)}"] + [f0(r[nm]) for nm in names6]) + r" \\" for _, r in tq.head(8).iterrows()]
 L += [" & ".join(["first zero"] + [cut_s(tc.first_zero(PAc[:, k])) for k in range(6)]) + r" \\"]
-L += ["\\midrule", " & ".join(["bound $L_k/h$"] + [f"{v:.2f}" if v < 100 else f"{v:.0f}" for v in cutd.typed_bound]) + r" \\"]
+L += ["\\midrule", " & ".join(["derivative bound"] + [f"{v:.2f}" if v < 100 else f"{v:.0f}" for v in cutd.typed_bound]) + r" \\"]
 W("tab_ec_typepolicy.tex", L)
 nl = pd.read_csv(P("numerics", "noisy_labels.csv"))
 W("tab_ec_noisy.tex", [" & ".join([("1/6" if abs(r.q - 1 / 6) < 1e-9 else f"{r.q:g}"), f4(r.J_static), f4(r.J_dyn), f2(100 * (r.J_dyn - r.J_static)),
